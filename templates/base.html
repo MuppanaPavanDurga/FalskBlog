@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Blog Platform</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+        <!-- Header / Navigation -->
+        <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+            <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-8">
+                    <a href="/" class="text-xl font-bold tracking-tight text-black flex items-center gap-2">
+                        <span class="bg-black text-white w-6 h-6 rounded flex items-center justify-center font-extrabold text-sm">B</span>
+                        <span>BlogPlatform</span>
+                    </a>
+                    <div class="flex items-center gap-6">
+                        <a href="{{url_for('posts')}}" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Posts</a>
+                        {% if session.get("username") %}
+                            {% if session.get("username") == "admin@gmail.com" %}
+                                <a href="{{url_for('admindashboard')}}" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Admin Dashboard</a>
+                            {% else %}
+                                <a href="{{url_for('dashboard')}}" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Dashboard</a>
+                            {% endif %}
+                            <a href="{{url_for('createpost')}}" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Create Post</a>
+                            <a href="{{url_for('profile')}}" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Profile</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    {% if session.get("username") %}
+                        <span class="text-xs text-gray-500 hidden md:inline">Logged in as: <strong class="text-gray-900 font-semibold">{{ session.get("username") }}</strong></span>
+                        <a href="{{url_for('logout')}}" class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white text-xs font-semibold px-4 py-2 rounded transition-colors duration-200">Log Out</a>
+                    {% else %}
+                        <a href="{{url_for('login')}}" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Log In</a>
+                        <a href="/register" class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white text-xs font-semibold px-4 py-2 rounded transition-colors duration-200">Register</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </header>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="max-w-4xl mx-auto mt-6 w-full px-4 sm:px-6">
+                    <div class="bg-white border-l-4 border-black p-4 shadow-sm rounded-r flex items-center justify-between border border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-black"></span>
+                            <p class="text-sm font-medium text-gray-800">{{ messages[0] }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Main Content -->
+        <main class="flex-grow">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 py-8 mt-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+                <p>&copy; 2026 BlogPlatform. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-black transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-black transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

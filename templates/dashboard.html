@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <!-- Welcome Header -->
+    <div class="mb-10 pb-6 border-b border-gray-200">
+        <h1 class="text-3xl font-bold tracking-tight text-black">Welcome Back</h1>
+        <p class="text-sm text-gray-500 mt-2">You are logged in as <span class="font-semibold text-gray-900">{{ session.get("username") }}</span></p>
+    </div>
+
+    <!-- Quick Stats/Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Browse Posts Card -->
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:border-black transition duration-200 flex flex-col justify-between">
+            <div>
+                <div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center text-black font-semibold mb-4">
+                    P
+                </div>
+                <h3 class="text-lg font-bold text-black mb-2">Browse Posts</h3>
+                <p class="text-sm text-gray-500 mb-6">Read posts published by other users on the platform.</p>
+            </div>
+            <a href="{{ url_for('posts') }}" class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white text-xs font-semibold py-2 px-4 rounded transition duration-150 w-full text-center">
+                Explore Posts
+            </a>
+        </div>
+
+        <!-- Create Post Card -->
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:border-black transition duration-200 flex flex-col justify-between">
+            <div>
+                <div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center text-black font-semibold mb-4">
+                    +
+                </div>
+                <h3 class="text-lg font-bold text-black mb-2">Create Post</h3>
+                <p class="text-sm text-gray-500 mb-6">Share your stories, tutorials, or thoughts with the community.</p>
+            </div>
+            <a href="{{ url_for('createpost') }}" class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white text-xs font-semibold py-2 px-4 rounded transition duration-150 w-full text-center">
+                Write a Post
+            </a>
+        </div>
+
+        <!-- View Profile Card -->
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:border-black transition duration-200 flex flex-col justify-between">
+            <div>
+                <div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center text-black font-semibold mb-4">
+                    U
+                </div>
+                <h3 class="text-lg font-bold text-black mb-2">My Profile</h3>
+                <p class="text-sm text-gray-500 mb-6">Manage your profile, view, update or delete your published posts.</p>
+            </div>
+            <a href="{{ url_for('profile') }}" class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white text-xs font-semibold py-2 px-4 rounded transition duration-150 w-full text-center">
+                Go to Profile
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

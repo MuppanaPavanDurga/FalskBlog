@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-3xl mx-auto my-12 px-4">
+    <div class="bg-white border border-gray-200 rounded-lg p-8 shadow-sm">
+        <div class="mb-8 text-center">
+            <h2 class="text-3xl font-bold text-black tracking-tight">Create your account</h2>
+            <p class="text-sm text-gray-500 mt-2">Fill in your information to register as a writer on BlogPlatform.</p>
+        </div>
+        <form method="POST" action="/register" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Full Name -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                    <input type="text" name="fullname" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                </div>
+
+                <!-- Username -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
+                    <input type="text" name="username" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                    <input type="email" name="email" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                    <input type="password" name="password" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                </div>
+
+                <!-- Gender -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Gender</label>
+                    <div class="flex items-center gap-6 mt-3">
+                        <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                            <input type="radio" name="gender" value="Male" class="text-black focus:ring-black h-4 w-4 border-gray-300">
+                            <span class="ml-2">Male</span>
+                        </label>
+                        <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                            <input type="radio" name="gender" value="Female" class="text-black focus:ring-black h-4 w-4 border-gray-300">
+                            <span class="ml-2">Female</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Branch -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Branch</label>
+                    <select name="branch" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded bg-white focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                        <option value="" selected disabled>Select Branch</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="AIDS">AIDS</option>
+                        <option value="AIML">AIML</option>
+                        <option value="IOT">IOT</option>
+                    </select>
+                </div>
+
+                <!-- College Name -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">College Name</label>
+                    <input type="text" name="college" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                </div>
+
+                <!-- Mobile No -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Mobile No.</label>
+                    <input type="number" name="mobile" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Brief Summary / Bio</label>
+                <textarea name="summary" rows="3" required
+                    class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm"></textarea>
+            </div>
+
+            <!-- Skills -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Select Skills</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-2">
+                    <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                        <input type="checkbox" name="skills" value="Python" class="rounded text-black focus:ring-black h-4 w-4 border-gray-300">
+                        <span class="ml-2">Python</span>
+                    </label>
+                    <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                        <input type="checkbox" name="skills" value="C" class="rounded text-black focus:ring-black h-4 w-4 border-gray-300">
+                        <span class="ml-2">C Language</span>
+                    </label>
+                    <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                        <input type="checkbox" name="skills" value="Flask" class="rounded text-black focus:ring-black h-4 w-4 border-gray-300">
+                        <span class="ml-2">Flask</span>
+                    </label>
+                    <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                        <input type="checkbox" name="skills" value="MySQL" class="rounded text-black focus:ring-black h-4 w-4 border-gray-300">
+                        <span class="ml-2">MySQL</span>
+                    </label>
+                    <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                        <input type="checkbox" name="skills" value="JAVA" class="rounded text-black focus:ring-black h-4 w-4 border-gray-300">
+                        <span class="ml-2">JAVA</span>
+                    </label>
+                    <label class="inline-flex items-center text-sm text-gray-700 cursor-pointer">
+                        <input type="checkbox" name="skills" value="MERN" class="rounded text-black focus:ring-black h-4 w-4 border-gray-300">
+                        <span class="ml-2">MERN Stack</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Address and Pincode -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Full Address</label>
+                    <textarea name="address" rows="2" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">PIN Code</label>
+                    <input type="number" name="pincode" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition text-sm">
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="pt-4">
+                <button type="submit"
+                    class="w-full bg-black hover:bg-gray-800 text-white font-semibold py-3 rounded transition duration-200 text-sm tracking-wide shadow-sm">
+                    Submit & Register
+                </button>
+            </div>
+        </form>
+        <div class="mt-6 text-center border-t border-gray-100 pt-6">
+            <p class="text-sm text-gray-500">
+                Already have an account? 
+                <a href="/login" class="font-semibold text-black hover:underline">Log in here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

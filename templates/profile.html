@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <!-- Profile Header Card -->
+    <div class="bg-white border border-gray-200 rounded-lg p-8 shadow-sm mb-10 text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div>
+            <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Writer Profile</div>
+            <h1 class="text-3xl font-bold tracking-tight text-black">{{ session.get("username") }}</h1>
+            <p class="text-sm text-gray-500 mt-2">Manage your published blog posts and updates below.</p>
+        </div>
+        <div class="flex items-center justify-center sm:justify-end gap-3">
+            <div class="bg-gray-50 border border-gray-200 rounded py-2 px-4 text-center">
+                <span class="block text-2xl font-bold text-black">{{ userPosts|length }}</span>
+                <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Total Posts</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- User's Posts Section -->
+    <h2 class="text-xl font-bold text-black mb-6 flex items-center gap-2">
+        <span>Your Published Articles</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-black"></span>
+    </h2>
+
+    <div class="space-y-6">
+        {% if userPosts %}
+            {% for post in userPosts %}
+            <article class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                <div class="flex items-center justify-between gap-4 mb-3">
+                    <span class="text-xs text-gray-400 font-mono">
+                        Post ID: #{{ post[0] }}
+                    </span>
+                </div>
+                
+                <h3 class="text-xl font-bold text-black mb-3">
+                    {{ post[1] }}
+                </h3>
+                
+                <p class="text-gray-600 text-sm leading-relaxed mb-6 whitespace-pre-line">
+                    {{ post[2] }}
+                </p>
+                
+                <div class="border-t border-gray-100 pt-4 flex flex-wrap items-center justify-between gap-4">
+                    <span class="text-xs text-gray-500">
+                        Author: <strong class="text-gray-900 font-semibold">{{ post[3] }}</strong>
+                    </span>
+                    <div class="flex items-center gap-3">
+                        <form action="{{ url_for('editpost', postid=post[0]) }}" class="inline">
+                            <button type="submit"
+                                class="bg-black hover:bg-gray-800 text-white text-xs font-semibold py-2 px-4 rounded transition duration-150 shadow-sm">
+                                Edit Post
+                            </button>
+                        </form>
+                        <form action="{{ url_for('deletepost', postid=post[0]) }}" class="inline">
+                            <button type="submit"
+                                class="border border-black text-black hover:bg-gray-50 text-xs font-semibold py-2 px-4 rounded transition duration-150">
+                                Delete Post
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-16 bg-white border border-gray-200 rounded-lg shadow-sm">
+                <p class="text-gray-500 mb-6 text-sm">You haven't written any posts yet.</p>
+                <a href="{{ url_for('createpost') }}" class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white text-xs font-semibold py-2.5 px-5 rounded transition duration-150">
+                    Write Your First Post
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

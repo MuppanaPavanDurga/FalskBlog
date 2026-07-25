@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-20 text-center flex flex-col items-center justify-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 border border-gray-200 text-xs font-semibold text-gray-800 mb-6 uppercase tracking-wider">
+        Introducing BlogPlatform
+    </div>
+    <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-black mb-6 max-w-2xl leading-tight">
+        A clean space for your thoughts.
+    </h1>
+    <p class="text-lg text-gray-600 mb-10 max-w-xl leading-relaxed">
+        Publish, read, and connect with a community of writers and readers. No distractions. Just pure ideas and clean design.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center">
+        <a href="/register" class="inline-flex items-center justify-center bg-black hover:bg-gray-800 text-white font-semibold px-8 py-3.5 rounded transition duration-200 w-full sm:w-auto">
+            Get Started
+        </a>
+        <a href="/login" class="inline-flex items-center justify-center bg-white hover:bg-gray-50 text-black border border-gray-300 font-semibold px-8 py-3.5 rounded transition duration-200 w-full sm:w-auto">
+            Sign In
+        </a>
+    </div>
+</div>
+{% endblock %}
